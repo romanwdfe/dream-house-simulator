@@ -129,7 +129,19 @@ export function setupFurniture(scene, world, buildingName, camera) {
   let selected = null;
   let activeType = null;
   let rotation = 0;
+function restoreFurniture() {
+  const saved = loadFurniture(buildingName);
 
+  saved.forEach(item => {
+    const object = createFurniture(item.type);
+    object.position.set(item.x, item.y, item.z);
+    object.rotation.y = item.rotation;
+    scene.add(object);
+    placed.push(object);
+  });
+}
+
+restoreFurniture();
   function createFurniture(type) {
     const data = materials[type];
     const group = new THREE.Group();
