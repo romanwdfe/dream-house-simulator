@@ -1,4 +1,4 @@
-
+import { setupFurniture } from "./furniture.js";
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
 import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/controls/OrbitControls.js";
 
@@ -129,7 +129,7 @@ function startBuilding(building) {
   );
   floorGrid.position.y = 0.02;
   scene.add(floorGrid);
-
+setupFurniture(scene, world, building[1], camera);
   function animate() {
     requestAnimationFrame(animate);
     controls.update();
