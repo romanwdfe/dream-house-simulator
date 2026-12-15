@@ -1,4 +1,4 @@
-
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
 const furniture = {
   "Kleines Einfamilienhaus": [
     ["🛋️", "Sofa", "sofa"],
@@ -91,7 +91,7 @@ const materials = {
   desk: ["#9b7754", [1.8, 0.8, 0.9]]
 };
 
-export function setupFurniture(scene, world, buildingName) {
+export function setupFurniture(scene, world, buildingName, camera) {
   const panel = document.createElement("div");
   panel.id = "furniture-panel";
 
