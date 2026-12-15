@@ -140,7 +140,7 @@ function restoreFurniture() {
     placed.push(object);
   });
 }
-
+saveFurniture(buildingName, placed);
 restoreFurniture();
   function createFurniture(type) {
     const data = materials[type];
@@ -218,6 +218,11 @@ group.userData.type = type;
   panel.querySelector("#delete-furniture").onclick = () => {
     if (!selected) return;
     scene.remove(selected);
-    selected = null;
+
+const index = placed.indexOf(selected);
+if (index !== -1) placed.splice(index, 1);
+
+selected = null;
+saveFurniture(buildingName, placed);
   };
 }
