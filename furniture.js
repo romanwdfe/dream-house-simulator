@@ -133,7 +133,7 @@ export function setupFurniture(scene, world, buildingName, camera) {
   function createFurniture(type) {
     const data = materials[type];
     const group = new THREE.Group();
-
+group.userData.type = type;
     const material = new THREE.MeshStandardMaterial({
       color: data[0],
       roughness: 0.7
